@@ -34,12 +34,12 @@ public class Horse {
   }
 ```
 
+Interfaces are commonly likened to "contracts" that the developer "signs". Because whenever a class implements an interface it is obligated to include every method outlined in the interface. If it does not, the class won't even compile. Therefore, implementing an interface is like signing a contract saying you promise this class will contain every method listed in the interface.
+
 * Interface methods can only be and are by default abstract and public. They don't have method bodies, only the method signature. 
 * Interface attributes can only be and are by default public, static and final.
 * They can't have constructors or create objects.
 * A class must implement all methods of an interface, unless the class is declared as abstract.
 * On implementation of an interface, you must override all of its methods (@Override annotation).
-
-Interfaces are commonly likened to "contracts" that the developer "signs". Because whenever a class implements an interface it is obligated to include every method outlined in the interface. If it does not, the class won't even compile. Therefore, implementing an interface is like signing a contract saying you promise this class will contain every method listed in the interface.
 
 (https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html)
