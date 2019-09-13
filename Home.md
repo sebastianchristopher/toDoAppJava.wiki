@@ -30,12 +30,12 @@ public class ToDo {
 
 That's a lot of code to have to remember each time - fortunately Injellij has a way of doing this for you:
 
-![overrideEquals1](overrideEquals1.png)
-![overrideEquals2](overrideEquals2.png)
-![overrideEquals3](overrideEquals3.png)
-![overrideEquals4](overrideEquals4.png)
-![overrideEquals5](overrideEquals5.png)
-![overrideEquals6](overrideEquals6.png)
+![overrideEquals1](./images/overrideEquals1.png)
+![overrideEquals2](./images/overrideEquals2.png)
+![overrideEquals3](./images/overrideEquals3.png)
+![overrideEquals4](./images/overrideEquals4.png)
+![overrideEquals5](./images/overrideEquals5.png)
+![overrideEquals6](./images/overrideEquals6.png)
 
 ### Interfaces
 
