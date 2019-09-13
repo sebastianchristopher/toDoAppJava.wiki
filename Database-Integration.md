@@ -30,17 +30,17 @@ public class Sql2oToDoDaoTest {
     @Test
     public void addingAToDoSetsId() throws Exception {
         ToDo todo = new ToDo ("Walk the cat"); // create a new instance
-        int originalTaskId = todo.getId(); // the id as set when created (0)
-        todoDao.add(todo); // call the add method of the `ToDoDao` class, which will insert it into the db
+        int originalTaskId = todo.getId(); // the id as set when instantiated (0)
+        todoDao.add(todo); // call the add method of the ToDoDao class, which will insert it into the db
         assertNotEquals(originalTaskId, todo.getId()); // checks that the new id is a different object?
     }
 
     @Test
     public void existingToDosCanBeFoundById() throws Exception {
         ToDo todo = new ToDo ("mow the lawn");
-        todoDao.add(todo); //add to dao (takes care of saving)
-        ToDo foundToDo = todoDao.find(todo.getId()); //retrieve
-        assertEquals(todo, foundToDo); //should be the same
+        todoDao.add(todo);
+        ToDo foundToDo = todoDao.find(todo.getId()); //retrieve ToDo
+        assertEquals(todo, foundToDo); //this is where the override equals comes into play - the object aren't the same, but we have overridden what equals evaluates
     }
 
     @After
