@@ -39,11 +39,41 @@ That's a lot of code to have to remember each time - fortunately Injellij has a 
 
 ### Interfaces
 
-An interface is a group of methods multiple different classes may inherit.
+An interface is a group of methods multiple different classes may inherit. A class "implements an interface"; that is, the class needs to provide the methods of the interface that it implements. Interfaces allow us to separate what a class should be able to do in terms of functionality.
+```
+public interface Animal {
 
-When we say, a class "implements an interface", we are saying "this class needs to provide the methods of the interface that it implements."
+  void speak();
 
-Interfaces allow us to separate what a class should be able to do in terms of functionality (make angry noises, for instance) from how it does it (either rumbling or growling, depending on the animal). Notice that the interface itself does not contain any logic in any of the methods it outlines. It only lists the method signature (what was that again? Look it up!) of each, which means that it declares how many arguments the method should take and of which type they should be.
+  void run();
+}
+```
+```
+// implements Animal
+public class Dog {
+
+  public void speak() {
+    System.out.println("Woof!");
+  }
+
+  public void run(String name) {
+    System.out.println(name + " is bounding!");
+  }
+```
+```
+// implements Animal
+public class Horse {
+
+  public void speak() {
+    System.out.println("Neigh!");
+  }
+
+  public void run(String name) {
+    System.out.println(name + " is galloping!");
+  }
+```
+
+Notice that the interface itself does not contain any logic in any of the methods it outlines. It only lists the method signature (what was that again? Look it up!) of each, which means that it declares how many arguments the method should take and of which type they should be.
 
 Interfaces are commonly likened to "contracts" that the developer "signs". Because whenever a class implements an interface it is obligated to include every method outlined in the interface. If it does not, the class won't even compile. Therefore, implementing an interface is like signing a contract saying you promise this class will contain every method listed in the interface.
 
