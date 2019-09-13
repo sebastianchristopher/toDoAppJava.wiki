@@ -53,6 +53,71 @@ public class Sql2oToDoDaoTest {
     }
 }
 ```
+Create the DAO interface:
+```
+package dao;
+import models.ToDo;
+import java.util.List;
 
+public interface ToDoDao {
+
+    // LIST
+    List<ToDo> all();
+
+    // CREATE
+    void add(ToDo todo);
+
+    // READ
+    ToDo find(int id);
+}
+```
+Each of these methods must be defined in any class that implements ToDoDao. Now create our Sql2oToDoDao class:
+```
+package dao;
+
+import models.ToDo;
+import org.sql2o.*;
+import java.util.List;
+
+public class Sql2oToDoDao implements ToDoDao { //implements the ToDoDao interface
+
+    private final Sql2o sql2o;
+
+    public Sql2oToDoDao(Sql2o sql2o){
+        this.sql2o = sql2o; //the sql2o object we passed in earlier
+    }
+
+    @Override // we need this for each method present in the interface
+    public void add(ToDo todo) {
+        String sql = "INSERT INTO todo (content) VALUES (:content)";
+        try(Connection con = sql2o.open()){ //try to open a connection
+            int id = (int) con.createQuery(sql, true) //new id variable - returns because .getKey() is used
+                    .bind(todo) //map the ToDo object (argument) onto the query so we can use information from it
+                    .executeUpdate() //run it all
+                    .getKey(); //int id is now the row number (row “key”) of db
+            todo.setId(id); //update object to set new id retrieved from db
+        } catch (Sql2oException ex) {
+            System.out.println(ex); //catch and print error
+        }
+    }
+
+    @Override
+    public List<ToDo> all() {
+        try(Connection con = sql2o.open()){
+            return con.createQuery("SELECT * FROM todo") //return all
+                    .executeAndFetch(ToDo.class); //parse the returned data into a list 
+        }
+    }
+
+    @Override
+    public ToDo find(int id) {
+        try(Connection con = sql2o.open()){
+            return con.createQuery("SELECT * FROM todo WHERE id = :id")
+                    .addParameter("id", id) //key/value pair, key must match above
+                    .executeAndFetchFirst(ToDo.class); //fetch an individual item
+        }
+    }
+}
+```
 
 
