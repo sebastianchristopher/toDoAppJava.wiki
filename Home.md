@@ -28,6 +28,15 @@ public class ToDo {
     }
 ```
 
+That's a lot of code to have to remember each time - fortunately Injellij has a way of doing this for you:
+
+![overrideEquals1](overrideEquals1.png)
+![overrideEquals2](overrideEquals2.png)
+![overrideEquals3](overrideEquals3.png)
+![overrideEquals4](overrideEquals4.png)
+![overrideEquals5](overrideEquals5.png)
+![overrideEquals6](overrideEquals6.png)
+
 ### Interfaces
 
 An interface is a group of methods multiple different classes may inherit.
