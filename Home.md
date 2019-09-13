@@ -33,7 +33,7 @@ That's a lot of code to have to remember each time - fortunately Injellij has a 
 ![overrideEquals1](./images/overrideEquals1.png)
 ![overrideEquals2](./images/overrideEquals2.png)
 ![overrideEquals3](./images/overrideEquals3.png)
-![overrideEquals4](./images/overrideEquals4.png)
+![overrideEquals4](./images/overrideEquals4_1.png)
 ![overrideEquals5](./images/overrideEquals5.png)
 ![overrideEquals6](./images/overrideEquals6.png)
 
