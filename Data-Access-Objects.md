@@ -34,7 +34,7 @@ public class User {
 }
 ```
 
-**DAO Interface **
+**DAO Interface**
 ```
 import java.util.List;
 
