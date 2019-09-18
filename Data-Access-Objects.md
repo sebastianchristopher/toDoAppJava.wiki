@@ -1,4 +1,11 @@
 A DAO provides an abstract layer between our application logic and our database.
+An object or interface that provides access to data within a database or persistence storage. It simplifies database access operations through method calls.
+
+The participants within the DAO patter are as follows:
+
+* Model Object/Value Object - Simple object/class containing the get/set methods
+* DAO interface - Defines the standard operations to be performed on the Model Object
+* DAO concrete class - Implements the above interface. This is responsible for getting data from the data source
 
 ```
 public class User {
