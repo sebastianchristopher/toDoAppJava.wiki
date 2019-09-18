@@ -7,6 +7,9 @@ The participants within the DAO patter are as follows:
 * DAO interface - Defines the standard operations to be performed on the Model Object
 * DAO concrete class - Implements the above interface. This is responsible for getting data from the data source
 
+
+**Model Object**
+
 ```
 public class User {
   
@@ -30,6 +33,8 @@ public class User {
   }
 }
 ```
+
+**DAO Interface **
 ```
 import java.util.List;
 
@@ -37,6 +42,8 @@ public interface UserDao {
   public List<User> all()
 }
 ```
+
+**DAO Concrete Class**
 ```
 import java.util.List;
 import java.util.ArrayList;
